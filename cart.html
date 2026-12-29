@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenden - Cart</title>
+  <meta name="description" content="Review your cart and check out." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="cart" class="min-h-screen bg-emerald-100/60 font-sans text-gray-900">
+  <header class="sticky top-0 z-40 px-3 pt-3 md:px-6">
+    <nav class="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-emerald-50/95 px-4 py-3 shadow-lg shadow-emerald-900/10 ring-1 ring-emerald-700/15 backdrop-blur lg:gap-6">
+      <a href="index.html" aria-label="Greenden Garden home" class="flex shrink-0 items-center"><img src="images/logo.png" alt="Greenden Garden" class="h-10 w-auto md:h-11" /></a>
+      <ul class="ml-4 hidden items-center gap-6 text-sm md:flex">
+        <li><a href="index.html" class="text-gray-600 hover:text-[#0d3b2b] transition">Home</a></li>
+        <li><a href="products.html" class="text-gray-600 hover:text-[#0d3b2b] transition">Products</a></li>
+        <li><a href="plant-care.html" class="text-gray-600 hover:text-[#0d3b2b] transition">Plant Care</a></li>
+        <li><a href="index.html#contact" class="text-gray-600 hover:text-[#0d3b2b] transition">Contact</a></li>
+      </ul>
+      <form class="nav-search ml-auto hidden max-w-xs flex-1 items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 lg:flex" role="search">
+        <span class="text-gray-400">&#128269;</span>
+        <input type="search" placeholder="Search plants, pots, fertilizers..." aria-label="Search" class="w-full bg-transparent text-sm outline-none" />
+      </form>
+      <div class="ml-auto flex items-center gap-2 lg:ml-0">
+        <a href="products.html?wish=1" aria-label="Wishlist" class="relative grid h-10 w-10 place-items-center rounded-full text-lg text-gray-600 transition hover:bg-emerald-50">&#9825;<span class="wish-count absolute -right-0.5 -top-0.5 hidden rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">0</span></a>
+        <a href="cart.html" class="flex items-center gap-2 rounded-full bg-[#0f4d37] hover:bg-[#0d3b2b] px-4 py-2 text-sm font-medium text-white transition">&#128722; <span class="hidden sm:inline">Cart</span><span class="cart-count hidden rounded-full bg-yellow-400 px-2 text-xs font-bold text-black">0</span></a>
+        <button id="menuBtn" aria-label="Toggle menu" class="grid h-10 w-10 place-items-center md:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-6xl flex-col gap-3 rounded-2xl bg-white p-4 text-sm shadow-lg md:hidden">
+      <form class="nav-search flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2" role="search"><span class="text-gray-400">&#128269;</span><input type="search" placeholder="Search plants, pots, fertilizers..." aria-label="Search" class="w-full bg-transparent outline-none" /></form>
+      <a href="index.html" class="block py-1">Home</a>
+      <a href="products.html" class="block py-1">Products</a>
+      <a href="plant-care.html" class="block py-1">Plant Care</a>
+      <a href="index.html#contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-10">
+    <h1 id="title" class="text-center text-3xl font-bold text-[#0d3b2b]">Your Cart</h1>
+
+    <section id="emptyBox" class="mx-auto mt-10 hidden max-w-xl rounded-2xl bg-white p-10 text-center shadow">
+      <p class="text-5xl">&#128722;</p>
+      <p class="mt-3 text-lg font-semibold">Your cart is empty</p>
+      <a href="products.html" class="mt-5 inline-block rounded-lg bg-[#0f4d37] hover:bg-[#0d3b2b] px-6 py-2 text-sm font-semibold text-white transition">Browse Plants</a>
+    </section>
+
+    <div id="checkout" class="mt-8 hidden gap-8 lg:grid lg:grid-cols-3">
+      <div class="space-y-6 lg:col-span-2">
+        <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-900/10">
+          <h2 class="mb-2 text-lg font-semibold">1. Review items</h2>
+          <div id="rows" class="divide-y"></div>
+        </section>
+        <form id="orderForm" class="space-y-6" novalidate>
+          <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-900/10">
+            <h2 class="mb-4 text-lg font-semibold">2. Delivery details</h2>
+            <div class="grid gap-4 md:grid-cols-2">
+            <div class="md:col-span-2"><label for="name" class="text-sm font-medium">Full Name</label><input id="name" name="name" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required autocomplete="name" /></div>
+            <div><label for="phone" class="text-sm font-medium">Mobile (10 digits)</label><input id="phone" name="phone" type="tel" placeholder="9876543210" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required inputmode="numeric" maxlength="10" autocomplete="tel" /></div>
+            <div><label for="email" class="text-sm font-medium">Email</label><input id="email" name="email" type="email" placeholder="email@domain.com" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required autocomplete="email" /></div>
+            <div class="md:col-span-2"><label for="address" class="text-sm font-medium">Address / Street</label><input id="address" name="address" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required autocomplete="street-address" /></div>
+            <div><label for="city" class="text-sm font-medium">City</label><input id="city" name="city" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required /></div>
+            <div><label for="state" class="text-sm font-medium">State</label><input id="state" name="state" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required /></div>
+            <div><label for="pin" class="text-sm font-medium">Pincode (6 digits)</label><input id="pin" name="pin" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" required inputmode="numeric" maxlength="6" /></div>
+            </div>
+          </section>
+          <section class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-900/10">
+            <h2 class="mb-4 text-lg font-semibold">3. Payment</h2>
+            <p class="mb-4 rounded-lg bg-yellow-50 px-3 py-2 text-xs text-yellow-800">Demo checkout: no real money is charged and card details are not saved or sent anywhere. Test card: 4242 4242 4242 4242, any future expiry, any 3-digit CVV.</p>
+            <div class="grid gap-3 md:grid-cols-3">
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 py-3 text-sm transition hover:border-emerald-700 has-[:checked]:border-emerald-700 has-[:checked]:bg-emerald-50"><input type="radio" name="pay" value="card" checked class="accent-emerald-800" />&#128179; Card</label>
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 py-3 text-sm transition hover:border-emerald-700 has-[:checked]:border-emerald-700 has-[:checked]:bg-emerald-50"><input type="radio" name="pay" value="upi"  class="accent-emerald-800" />&#128241; UPI</label>
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 py-3 text-sm transition hover:border-emerald-700 has-[:checked]:border-emerald-700 has-[:checked]:bg-emerald-50"><input type="radio" name="pay" value="cod"  class="accent-emerald-800" />&#128181; Cash on Delivery</label>
+            </div>
+            <div id="panel-card" class="mt-4 grid gap-4 md:grid-cols-2">
+            <div class="md:col-span-2"><label for="cardName" class="text-sm font-medium">Name on card</label><input id="cardName" name="cardName" type="text" placeholder="" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" autocomplete="cc-name" /></div>
+            <div class="md:col-span-2"><label for="cardNo" class="text-sm font-medium">Card number</label><input id="cardNo" name="cardNo" type="text" placeholder="1234 5678 9012 3456" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" inputmode="numeric" maxlength="19" autocomplete="cc-number" /></div>
+            <div><label for="exp" class="text-sm font-medium">Expiry (MM/YY)</label><input id="exp" name="exp" type="text" placeholder="08/30" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" inputmode="numeric" maxlength="5" autocomplete="cc-exp" /></div>
+            <div><label for="cvv" class="text-sm font-medium">CVV</label><input id="cvv" name="cvv" type="password" placeholder="123" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" inputmode="numeric" maxlength="4" autocomplete="cc-csc" /></div>
+            </div>
+            <div id="panel-upi" class="mt-4 hidden">
+            <div><label for="upiId" class="text-sm font-medium">UPI ID</label><input id="upiId" name="upiId" type="text" placeholder="name@bank" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300"  /></div>
+            </div>
+            <p id="panel-cod" class="mt-4 hidden text-sm text-gray-600">Pay in cash when your order arrives. A &#8377;49 handling fee applies.</p>
+            <p id="err" class="mt-4 hidden rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"></p>
+            <button id="payBtn" type="submit" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0f4d37] hover:bg-[#0d3b2b] py-3 font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60">Place Order</button>
+          </section>
+        </form>
+      </div>
+      <aside class="mt-6 lg:mt-0">
+        <div class="sticky top-28 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-900/10">
+          <h2 class="mb-4 text-lg font-semibold">Order Summary</h2>
+          <dl class="space-y-2 text-sm">
+            <div class="flex justify-between"><dt>Subtotal</dt><dd id="sSub">&#8377;0</dd></div>
+            <div id="sDiscRow" class="hidden justify-between text-emerald-700"><dt>Coupon discount</dt><dd id="sDisc">-&#8377;0</dd></div>
+            <div class="flex justify-between"><dt>Shipping</dt><dd id="sShip">&#8377;0</dd></div>
+            <div id="sCodRow" class="hidden justify-between"><dt>COD fee</dt><dd>&#8377;49</dd></div>
+            <div class="flex justify-between border-t pt-3 text-base font-bold"><dt>Total</dt><dd id="sTotal">&#8377;0</dd></div>
+          </dl>
+          <p id="shipNote" class="mt-2 text-xs text-gray-500"></p>
+          <div class="mt-4 flex gap-2">
+            <input id="coupon" type="text" placeholder="Coupon (try GREEN10)" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-300" />
+            <button id="applyCoupon" type="button" class="rounded-lg bg-[#0f4d37] hover:bg-[#0d3b2b] px-4 text-sm font-medium text-white transition">Apply</button>
+          </div>
+          <p id="couponMsg" class="mt-2 text-xs"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section id="success" class="mx-auto mt-10 hidden max-w-xl rounded-2xl bg-white p-8 text-center shadow-xl">
+      <p class="text-6xl">&#127881;</p>
+      <h2 class="mt-3 text-2xl font-bold text-emerald-800">Order placed!</h2>
+      <p class="mt-1 text-sm text-gray-600">Thank you, <span id="oName" class="font-semibold"></span>. A confirmation will be sent to <span id="oEmail" class="font-semibold"></span>.</p>
+      <div class="mt-5 rounded-xl bg-emerald-50 p-4 text-left text-sm">
+        <p>Order ID: <span id="oId" class="font-mono font-semibold"></span></p>
+        <p>Payment: <span id="oPay" class="font-semibold"></span></p>
+        <p>Total: <span id="oTotal" class="font-semibold"></span></p>
+        <p>Estimated delivery: <span id="oEta" class="font-semibold"></span></p>
+        <ul id="oItems" class="mt-3 list-disc pl-5 text-gray-700"></ul>
+      </div>
+      <a href="products.html" class="mt-6 inline-block rounded-lg bg-[#0f4d37] hover:bg-[#0d3b2b] px-6 py-2 text-sm font-semibold text-white transition">Continue Shopping</a>
+    </section>
+  </main>
+
+  <footer class="mt-16 bg-[#0d3b2b] text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div class="lg:col-span-1">
+          <a href="index.html" aria-label="Greenden Garden home" class="inline-block"><img src="images/logo.png" alt="Greenden Garden" class="h-14 w-auto" /></a>
+          <p class="mt-3 text-sm text-emerald-100/80">Transform your living spaces with healthy, nursery-fresh plants.</p>
+          <div class="mt-5 flex gap-4 text-xs text-emerald-100/80"><span>&#127807; 100% Eco Friendly</span><span>&#128274; Safe Delivery Guarantee</span></div>
+        </div>
+        <div><h4 class="font-semibold">Shop</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="products.html?cat=indoor" class="transition hover:text-white">Indoor Plants</a></li><li><a href="products.html?g=pots" class="transition hover:text-white">Pots &amp; Planters</a></li><li><a href="products.html?g=tools" class="transition hover:text-white">Garden Tools</a></li><li><a href="products.html?g=fertilizers" class="transition hover:text-white">Soil &amp; Fertilizers</a></li></ul></div>
+        <div><h4 class="font-semibold">Resources</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="plant-care.html" class="transition hover:text-white">Plant Care Guide</a></li><li><a href="index.html#expert" class="transition hover:text-white">Plant Doctor</a></li><li><a href="help.html#faqs" class="transition hover:text-white">FAQs</a></li><li><a href="help.html#shipping" class="transition hover:text-white">Shipping &amp; Returns</a></li></ul></div>
+        <div><h4 class="font-semibold">Company</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="index.html#about" class="transition hover:text-white">About Us</a></li><li><a href="index.html#contact" class="transition hover:text-white">Contact Us</a></li><li><a href="help.html#privacy" class="transition hover:text-white">Privacy Policy</a></li><li><a href="help.html#terms" class="transition hover:text-white">Terms of Service</a></li></ul></div>
+        <div class="lg:col-span-1">
+          <h4 class="font-semibold">Subscribe to Plant Club</h4>
+          <p class="mt-4 text-sm text-emerald-100/80">Sign up to our newsletter for updates and indoor offers.</p>
+          <div class="mt-3"><form class="join-form flex gap-2" novalidate><input type="email" placeholder="Enter your email" aria-label="Email" class="w-full min-w-0 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-emerald-100/50 outline-none focus:ring-2 focus:ring-emerald-400" /><button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold transition hover:bg-emerald-500">Join</button></form><p class="join-msg mt-2 hidden text-xs"></p></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-emerald-100/70 sm:flex-row">
+        <p>&copy; 2026 GREENDEN. All rights reserved.</p>
+        <p><a href="help.html#privacy" class="hover:text-white">Privacy Policy</a> &middot; <a href="help.html#terms" class="hover:text-white">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/cart-page.js"></script>
+</body>
+</html>

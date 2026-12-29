@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenden - Plants for your Interior</title>
+  <meta name="description" content="Healthy, nursery-fresh plants, pots, tools and organic fertilizers delivered to your doorstep." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body data-page="home" class="min-h-screen bg-gradient-to-b from-emerald-200/70 via-emerald-50 to-emerald-50/40 font-sans text-gray-900">
+  <header class="sticky top-0 z-40 px-3 pt-3 md:px-6">
+    <nav class="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-emerald-50/95 px-4 py-3 shadow-lg shadow-emerald-900/10 ring-1 ring-emerald-700/15 backdrop-blur lg:gap-6">
+      <a href="index.html" aria-label="Greenden Garden home" class="flex shrink-0 items-center"><img src="images/logo.png" alt="Greenden Garden" class="h-10 w-auto md:h-11" /></a>
+      <ul class="ml-4 hidden items-center gap-6 text-sm md:flex">
+        <li><a href="index.html" class="font-semibold text-[#0d3b2b] transition">Home</a></li>
+        <li><a href="products.html" class="text-gray-600 hover:text-[#0d3b2b] transition">Products</a></li>
+        <li><a href="plant-care.html" class="text-gray-600 hover:text-[#0d3b2b] transition">Plant Care</a></li>
+        <li><a href="index.html#contact" class="text-gray-600 hover:text-[#0d3b2b] transition">Contact</a></li>
+      </ul>
+      <form class="nav-search ml-auto hidden max-w-xs flex-1 items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 lg:flex" role="search">
+        <span class="text-gray-400">&#128269;</span>
+        <input type="search" placeholder="Search plants, pots, fertilizers..." aria-label="Search" class="w-full bg-transparent text-sm outline-none" />
+      </form>
+      <div class="ml-auto flex items-center gap-2 lg:ml-0">
+        <a href="products.html?wish=1" aria-label="Wishlist" class="relative grid h-10 w-10 place-items-center rounded-full text-lg text-gray-600 transition hover:bg-emerald-50">&#9825;<span class="wish-count absolute -right-0.5 -top-0.5 hidden rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">0</span></a>
+        <a href="cart.html" class="flex items-center gap-2 rounded-full bg-[#0f4d37] hover:bg-[#0d3b2b] px-4 py-2 text-sm font-medium text-white transition">&#128722; <span class="hidden sm:inline">Cart</span><span class="cart-count hidden rounded-full bg-yellow-400 px-2 text-xs font-bold text-black">0</span></a>
+        <button id="menuBtn" aria-label="Toggle menu" class="grid h-10 w-10 place-items-center md:hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-6xl flex-col gap-3 rounded-2xl bg-white p-4 text-sm shadow-lg md:hidden">
+      <form class="nav-search flex items-center gap-2 rounded-full border border-gray-300 px-4 py-2" role="search"><span class="text-gray-400">&#128269;</span><input type="search" placeholder="Search plants, pots, fertilizers..." aria-label="Search" class="w-full bg-transparent outline-none" /></form>
+      <a href="index.html" class="block py-1">Home</a>
+      <a href="products.html" class="block py-1">Products</a>
+      <a href="plant-care.html" class="block py-1">Plant Care</a>
+      <a href="index.html#contact" class="block py-1">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-emerald-300/30 to-transparent px-4 pb-16 pt-10 md:pt-16">
+    <div class="pointer-events-none absolute -left-24 bottom-0 h-[22rem] w-48 -rotate-6 text-emerald-700/30 md:-left-28 md:h-[30rem] md:w-64"><svg viewBox="0 0 300 520" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="h-full w-full" aria-hidden="true"><path d="M150 520C140 400 170 300 130 190C110 130 120 60 150 0"/><g transform="translate(146 470) rotate(-30) scale(0.9)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(150 440) rotate(200) scale(0.85)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(148 390) rotate(-40) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(144 350) rotate(208) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(138 300) rotate(-48) scale(1.05)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(134 255) rotate(212) scale(1.05)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(128 205) rotate(-55) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(126 165) rotate(215) scale(0.95)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(126 120) rotate(-65) scale(0.85)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(132 80) rotate(225) scale(0.75)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(142 35) rotate(-70) scale(0.6)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g></svg></div>
+    <div class="pointer-events-none absolute -right-24 top-0 h-[20rem] w-44 rotate-[200deg] text-emerald-700/30 md:-right-28 md:h-[28rem] md:w-60"><svg viewBox="0 0 300 520" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="h-full w-full" aria-hidden="true"><path d="M150 520C140 400 170 300 130 190C110 130 120 60 150 0"/><g transform="translate(146 470) rotate(-30) scale(0.9)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(150 440) rotate(200) scale(0.85)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(148 390) rotate(-40) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(144 350) rotate(208) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(138 300) rotate(-48) scale(1.05)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(134 255) rotate(212) scale(1.05)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(128 205) rotate(-55) scale(1)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(126 165) rotate(215) scale(0.95)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(126 120) rotate(-65) scale(0.85)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(132 80) rotate(225) scale(0.75)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g><g transform="translate(142 35) rotate(-70) scale(0.6)" fill="currentColor" fill-opacity=".10"><path d="M0 0C18-30 62-38 100 0C62 38 18 30 0 0Z"/><path d="M0 0L96 0"/></g></svg></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-800">&#127807; WE OFFER YOU A WIDE RANGE OF ARTIFICIAL &amp; NATURAL FLOWERS</p>
+        <h1 class="mt-6 text-4xl font-extrabold leading-tight text-[#0d3b2b] md:text-6xl">Plants for your Interior</h1>
+        <p class="mt-4 max-w-md text-gray-600">Transform your living spaces with healthy, nursery-fresh indoor plants. Delivered safely to your doorstep with 30 days guarantee.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="products.html" class="rounded-xl bg-[#0f4d37] hover:bg-[#0d3b2b] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition">Shop Now &rarr;</a>
+          <button id="watchBtn" type="button" class="rounded-xl border border-emerald-700/30 bg-white/80 px-6 py-3 text-sm font-semibold text-[#0d3b2b] transition hover:bg-white">&#9654; Watch Video</button>
+        </div>
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-gray-600">
+          <span>&#127807; <b class="text-gray-900">160+</b> Plant Species</span>
+          <span>&#128101; <b class="text-gray-900">100+</b> Corporate Clients</span>
+          <span class="flex items-center gap-2"><span class="text-amber-500">&#9733;</span><b class="text-gray-900">4.9</b> (1.2k+ reviews)
+            <span class="flex -space-x-2"><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-emerald-600 text-[10px] font-bold text-white">A</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-amber-500 text-[10px] font-bold text-white">R</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-rose-500 text-[10px] font-bold text-white">S</span><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-sky-600 text-[10px] font-bold text-white">K</span></span></span>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-sm">
+        <div class="rounded-[2rem] bg-white p-3 shadow-2xl shadow-emerald-900/10 ring-1 ring-emerald-900/5 transition duration-500 hover:-rotate-1 hover:scale-[1.02]">
+          <img src="images/hero-rose.webp" alt="Pink roses in a green Greenden Garden pot" class="aspect-[3/4] w-full rounded-[1.5rem] object-cover" />
+        </div>
+        <span class="absolute -top-3 right-2 rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg"><span class="text-amber-500">&#9733;</span> 4.9 (1.2k reviews)</span>
+        <span class="absolute right-6 top-10 rounded-full bg-emerald-600 px-3 py-1 text-[11px] font-semibold text-white shadow">Best Seller</span>
+        <span class="absolute -bottom-3 left-2 rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-lg">&#127793; 202 products in store</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by category -->
+  <section id="categories" class="bg-emerald-100/60 px-4 py-14">
+    <div class="mx-auto max-w-6xl text-center">
+      <p class="text-xs font-semibold tracking-widest text-emerald-700">EXPLORE OUR COLLECTION</p>
+      <h2 class="mt-1 text-2xl font-bold text-[#0d3b2b] md:text-3xl">Shop by Category</h2>
+      <div class="mx-auto mt-8 flex max-w-5xl flex-wrap justify-center gap-5 lg:flex-nowrap lg:justify-between lg:gap-4">
+        <a href="products.html?tag=lowlight" class="group flex h-40 w-40 shrink-0 flex-col items-center justify-center rounded-full border border-emerald-700/15 bg-white text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <span class="grid h-12 place-items-center text-4xl leading-none transition group-hover:scale-110">🌙</span>
+          <span class="mt-1 block text-sm font-semibold leading-5">Low Light</span>
+          <span class="block text-xs leading-4 text-gray-500">19 species</span>
+        </a>
+        <a href="products.html?tag=petsafe" class="group flex h-40 w-40 shrink-0 flex-col items-center justify-center rounded-full border border-emerald-700/15 bg-white text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <span class="grid h-12 place-items-center text-4xl leading-none transition group-hover:scale-110">🐾</span>
+          <span class="mt-1 block text-sm font-semibold leading-5">Pet Friendly</span>
+          <span class="block text-xs leading-4 text-gray-500">8 species</span>
+        </a>
+        <a href="products.html?tag=airpure" class="group flex h-40 w-40 shrink-0 flex-col items-center justify-center rounded-full border border-emerald-700/15 bg-white text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <span class="grid h-12 place-items-center text-4xl leading-none transition group-hover:scale-110">🍃</span>
+          <span class="mt-1 block text-sm font-semibold leading-5">Air Purifying</span>
+          <span class="block text-xs leading-4 text-gray-500">22 species</span>
+        </a>
+        <a href="products.html?tag=office" class="group flex h-40 w-40 shrink-0 flex-col items-center justify-center rounded-full border border-emerald-700/15 bg-white text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <span class="grid h-12 place-items-center text-4xl leading-none transition group-hover:scale-110">🖥️</span>
+          <span class="mt-1 block text-sm font-semibold leading-5">Office Desk</span>
+          <span class="block text-xs leading-4 text-gray-500">22 species</span>
+        </a>
+        <a href="products.html?cat=pot-ceramic" class="group flex h-40 w-40 shrink-0 flex-col items-center justify-center rounded-full border border-emerald-700/15 bg-white text-center shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+          <span class="grid h-12 place-items-center text-4xl leading-none transition group-hover:scale-110">🏺</span>
+          <span class="mt-1 block text-sm font-semibold leading-5">Ceramic Pots</span>
+          <span class="block text-xs leading-4 text-gray-500">5 options</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best sellers -->
+  <section id="best-sellers" class="px-4 py-12">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-8 flex items-end justify-between gap-4"><div><p class="text-xs font-semibold tracking-widest text-emerald-700">LOVED BY PLANT PARENTS</p><h2 class="mt-1 text-2xl font-bold text-[#0d3b2b] md:text-3xl">Best Selling Plants</h2><p class="mt-1 text-sm text-gray-600">Loved by 10,000+ plant parents across the country</p></div><a href="products.html" class="text-sm font-medium text-[#0f4d37] hover:underline">View All Products &rarr;</a></div>
+      <div class="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
+        <article class="product group relative flex cursor-pointer flex-col rounded-2xl border border-emerald-900/10 bg-white p-3 shadow-sm transition duration-300 hover:z-10 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl" data-id="snake-plant" data-title="Snake Plant" data-name="snake plant" data-search="snake plant indoor plants easy care lowlight airpure office easy" data-group="plants" data-sub="indoor" data-tags="lowlight airpure office easy" data-price="489" data-mrp="589" data-rating="4.8" data-reviews="165" data-pop="24.54" data-img="images/snake-plant.webp" data-label="Indoor Plants" data-desc="Snake Plant: A healthy indoor plant that brings greenery to your living space. Supplied healthy and nursery-fresh in a Greenden pot. Light: Low to bright light. Water: monthly." data-specs="Light:Low to bright light|Watering:Water every 2-3 weeks; let the soil dry out|Pets:Toxic to pets, keep out of reach|Category:Indoor Plants">
+          <div class="relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="images/snake-plant.webp" alt="Snake Plant" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+            <span class="absolute left-2 top-2 rounded-md bg-emerald-100/95 px-2 py-0.5 text-[11px] font-medium text-emerald-800">Easy Care</span>
+            <button type="button" data-wish aria-label="Add to wishlist" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-gray-600 shadow transition hover:scale-110">&#9825;</button>
+            <div class="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#0d3b2b]/70 to-transparent pb-4 opacity-0 transition duration-300 group-hover:opacity-100"><span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0d3b2b] shadow">Quick View</span></div>
+          </div>
+          <div class="mt-3 flex items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold leading-snug">Snake Plant</h3>
+            <p class="shrink-0 text-sm font-bold text-[#0f4d37]">&#8377;489</p>
+          </div>
+          <p class="mt-1 flex items-center gap-2 text-xs text-gray-500"><span class="text-amber-500">&#9733;</span> 4.8 <span>(165)</span><span class="ml-auto text-gray-400 line-through">&#8377;589</span></p>
+          <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600"><span>☀ Low light</span><span>💧 Monthly</span></p>
+          <button type="button" data-add class="mt-3 w-full rounded-lg border border-gray-300 py-2 text-sm font-medium transition hover:border-[#0f4d37] hover:bg-[#0f4d37] hover:text-white">+ Add to Cart</button>
+        </article>
+        <article class="product group relative flex cursor-pointer flex-col rounded-2xl border border-emerald-900/10 bg-white p-3 shadow-sm transition duration-300 hover:z-10 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl" data-id="peace-lily" data-title="Peace Lily" data-name="peace lily" data-search="peace lily indoor plants air purifier lowlight airpure office" data-group="plants" data-sub="indoor" data-tags="lowlight airpure office" data-price="689" data-mrp="829" data-rating="4.9" data-reviews="67" data-pop="20.68" data-img="images/peace-lily.webp" data-label="Indoor Plants" data-desc="Peace Lily: A healthy indoor plant that brings greenery to your living space. Supplied healthy and nursery-fresh in a Greenden pot. Light: Low to medium indirect light. Water: weekly." data-specs="Light:Low to medium indirect light|Watering:Water when the leaves droop slightly|Pets:Toxic to pets, keep out of reach|Category:Indoor Plants">
+          <div class="relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="images/peace-lily.webp" alt="Peace Lily" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+            <span class="absolute left-2 top-2 rounded-md bg-emerald-100/95 px-2 py-0.5 text-[11px] font-medium text-emerald-800">Air Purifier</span>
+            <button type="button" data-wish aria-label="Add to wishlist" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-gray-600 shadow transition hover:scale-110">&#9825;</button>
+            <div class="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#0d3b2b]/70 to-transparent pb-4 opacity-0 transition duration-300 group-hover:opacity-100"><span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0d3b2b] shadow">Quick View</span></div>
+          </div>
+          <div class="mt-3 flex items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold leading-snug">Peace Lily</h3>
+            <p class="shrink-0 text-sm font-bold text-[#0f4d37]">&#8377;689</p>
+          </div>
+          <p class="mt-1 flex items-center gap-2 text-xs text-gray-500"><span class="text-amber-500">&#9733;</span> 4.9 <span>(67)</span><span class="ml-auto text-gray-400 line-through">&#8377;829</span></p>
+          <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600"><span>☀ Low light</span><span>💧 Weekly</span></p>
+          <button type="button" data-add class="mt-3 w-full rounded-lg border border-gray-300 py-2 text-sm font-medium transition hover:border-[#0f4d37] hover:bg-[#0f4d37] hover:text-white">+ Add to Cart</button>
+        </article>
+        <article class="product group relative flex cursor-pointer flex-col rounded-2xl border border-emerald-900/10 bg-white p-3 shadow-sm transition duration-300 hover:z-10 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl" data-id="fiddle-leaf-fig" data-title="Fiddle Leaf Fig" data-name="fiddle leaf fig" data-search="fiddle leaf fig indoor plants statement plant" data-group="plants" data-sub="indoor" data-tags="" data-price="479" data-mrp="559" data-rating="4.4" data-reviews="293" data-pop="25.01" data-img="images/fiddle-leaf-fig.webp" data-label="Indoor Plants" data-desc="Fiddle Leaf Fig: A healthy indoor plant that brings greenery to your living space. Supplied healthy and nursery-fresh in a Greenden pot. Light: Bright indirect light. Water: weekly." data-specs="Light:Bright indirect light|Watering:Water when the top 2 inches are dry|Pets:Toxic to pets, keep out of reach|Category:Indoor Plants">
+          <div class="relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="images/fiddle-leaf-fig.webp" alt="Fiddle Leaf Fig" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+            <span class="absolute left-2 top-2 rounded-md bg-emerald-100/95 px-2 py-0.5 text-[11px] font-medium text-emerald-800">Statement Plant</span>
+            <button type="button" data-wish aria-label="Add to wishlist" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-gray-600 shadow transition hover:scale-110">&#9825;</button>
+            <div class="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#0d3b2b]/70 to-transparent pb-4 opacity-0 transition duration-300 group-hover:opacity-100"><span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0d3b2b] shadow">Quick View</span></div>
+          </div>
+          <div class="mt-3 flex items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold leading-snug">Fiddle Leaf Fig</h3>
+            <p class="shrink-0 text-sm font-bold text-[#0f4d37]">&#8377;479</p>
+          </div>
+          <p class="mt-1 flex items-center gap-2 text-xs text-gray-500"><span class="text-amber-500">&#9733;</span> 4.4 <span>(293)</span><span class="ml-auto text-gray-400 line-through">&#8377;559</span></p>
+          <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600"><span>☀ Bright indirect</span><span>💧 Weekly</span></p>
+          <button type="button" data-add class="mt-3 w-full rounded-lg border border-gray-300 py-2 text-sm font-medium transition hover:border-[#0f4d37] hover:bg-[#0f4d37] hover:text-white">+ Add to Cart</button>
+        </article>
+        <article class="product group relative flex cursor-pointer flex-col rounded-2xl border border-emerald-900/10 bg-white p-3 shadow-sm transition duration-300 hover:z-10 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-2xl" data-id="spider-plant" data-title="Spider Plant" data-name="spider plant" data-search="spider plant indoor plants pet safe petsafe airpure office easy" data-group="plants" data-sub="indoor" data-tags="petsafe airpure office easy" data-price="849" data-mrp="1069" data-rating="4.5" data-reviews="212" data-pop="24.13" data-img="images/spider-plant.webp" data-label="Indoor Plants" data-desc="Spider Plant: A healthy indoor plant that brings greenery to your living space. Supplied healthy and nursery-fresh in a Greenden pot. Light: Bright indirect light. Water: weekly." data-specs="Light:Bright indirect light|Watering:Water when the top inch is dry|Pets:Pet safe|Category:Indoor Plants">
+          <div class="relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="images/spider-plant.webp" alt="Spider Plant" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+            <span class="absolute left-2 top-2 rounded-md bg-emerald-100/95 px-2 py-0.5 text-[11px] font-medium text-emerald-800">Pet Safe</span>
+            <button type="button" data-wish aria-label="Add to wishlist" class="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-lg text-gray-600 shadow transition hover:scale-110">&#9825;</button>
+            <div class="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-[#0d3b2b]/70 to-transparent pb-4 opacity-0 transition duration-300 group-hover:opacity-100"><span class="rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-[#0d3b2b] shadow">Quick View</span></div>
+          </div>
+          <div class="mt-3 flex items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold leading-snug">Spider Plant</h3>
+            <p class="shrink-0 text-sm font-bold text-[#0f4d37]">&#8377;849</p>
+          </div>
+          <p class="mt-1 flex items-center gap-2 text-xs text-gray-500"><span class="text-amber-500">&#9733;</span> 4.5 <span>(212)</span><span class="ml-auto text-gray-400 line-through">&#8377;1,069</span></p>
+          <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-600"><span>☀ Bright indirect</span><span>💧 Weekly</span></p>
+          <button type="button" data-add class="mt-3 w-full rounded-lg border border-gray-300 py-2 text-sm font-medium transition hover:border-[#0f4d37] hover:bg-[#0f4d37] hover:text-white">+ Add to Cart</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section id="collections" class="bg-emerald-50 px-4 py-14">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-8 flex items-end justify-between gap-4"><div><p class="text-xs font-semibold tracking-widest text-emerald-700">BROWSE EVERYTHING</p><h2 class="mt-1 text-2xl font-bold text-[#0d3b2b] md:text-3xl">Our Collections</h2><p class="mt-1 text-sm text-gray-600">Plants, pots, tools and fertilizers for every kind of gardener</p></div></div>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <a href="products.html?cat=indoor" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/monstera-deliciosa.webp" alt="Indoor Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Indoor Plants</p><p class="text-xs text-emerald-100/80">16 items</p></div>
+        </a>
+        <a href="products.html?cat=outdoor" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/bird-of-paradise.webp" alt="Outdoor Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Outdoor Plants</p><p class="text-xs text-emerald-100/80">4 items</p></div>
+        </a>
+        <a href="products.html?cat=money" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/marble-queen.webp" alt="Money Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Money Plants</p><p class="text-xs text-emerald-100/80">13 items</p></div>
+        </a>
+        <a href="products.html?cat=flower" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/hibiscus.webp" alt="Flower Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Flower Plants</p><p class="text-xs text-emerald-100/80">15 items</p></div>
+        </a>
+        <a href="products.html?cat=rose" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/don-juan.webp" alt="Roses" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Roses</p><p class="text-xs text-emerald-100/80">25 items</p></div>
+        </a>
+        <a href="products.html?cat=fruit" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/lemon-tree.webp" alt="Fruit Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Fruit Plants</p><p class="text-xs text-emerald-100/80">10 items</p></div>
+        </a>
+        <a href="products.html?cat=vegetable" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/tomato.webp" alt="Vegetable Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Vegetable Plants</p><p class="text-xs text-emerald-100/80">18 items</p></div>
+        </a>
+        <a href="products.html?cat=herb" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/basil.webp" alt="Herbs" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Herbs</p><p class="text-xs text-emerald-100/80">7 items</p></div>
+        </a>
+        <a href="products.html?cat=spice" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/chilli-plant.webp" alt="Spice Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Spice Plants</p><p class="text-xs text-emerald-100/80">10 items</p></div>
+        </a>
+        <a href="products.html?cat=cactus" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/opuntia-cactus.webp" alt="Cactus & Succulents" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Cactus & Succulents</p><p class="text-xs text-emerald-100/80">5 items</p></div>
+        </a>
+        <a href="products.html?cat=aquatic" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/sacred-lotus.webp" alt="Aquatic Plants" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Aquatic Plants</p><p class="text-xs text-emerald-100/80">11 items</p></div>
+        </a>
+        <a href="products.html?cat=alpine" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/edelweiss.webp" alt="Alpine Flowers" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Alpine Flowers</p><p class="text-xs text-emerald-100/80">10 items</p></div>
+        </a>
+        <a href="products.html?g=pots" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/green-glazed-ceramic-pot.webp" alt="Pots & Planters" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Pots & Planters</p><p class="text-xs text-emerald-100/80">18 items</p></div>
+        </a>
+        <a href="products.html?g=tools" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/hand-trowel.webp" alt="Garden Tools" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Garden Tools</p><p class="text-xs text-emerald-100/80">20 items</p></div>
+        </a>
+        <a href="products.html?g=fertilizers" class="group relative overflow-hidden rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <img src="images/vermicompost.webp" alt="Fertilizers" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-110" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0d3b2b]/90 to-transparent p-3 pt-10 text-white"><p class="text-sm font-semibold">Fertilizers</p><p class="text-xs text-emerald-100/80">20 items</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Essentials + expert -->
+  <section id="expert" class="bg-emerald-100/60 px-4 py-14">
+    <div class="mx-auto grid max-w-6xl gap-6 lg:grid-cols-5">
+      <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-emerald-900/10 lg:col-span-2">
+        <h3 class="text-lg font-bold text-[#0d3b2b]">Organic Plant Essentials</h3>
+        <div class="mt-2 divide-y">
+          <div class="product flex items-center gap-3 py-3" data-id="vermicompost" data-title="Vermicompost" data-price="249" data-img="images/vermicompost.webp" data-mrp="299" data-rating="4.4" data-reviews="22" data-label="Organic Fertilizers" data-desc="Vermicompost: an organic soil booster from Greenden Garden. Feeds your plants naturally and improves soil health." data-specs="Type:Organic Fertilizers|Pack:1 kg pack|Brand:Greenden Garden">
+            <img src="images/vermicompost.webp" alt="Vermicompost" loading="lazy" class="h-14 w-14 cursor-pointer rounded-lg object-cover" />
+            <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">Vermicompost</p><p class="text-xs text-gray-500">📦 1 Kg</p></div>
+            <p class="text-sm font-semibold">&#8377;249</p>
+            <button type="button" data-add class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-lg text-[#0f4d37] transition hover:bg-[#0f4d37] hover:text-white" aria-label="Add Vermicompost to cart">+</button>
+          </div>
+          <div class="product flex items-center gap-3 py-3" data-id="neem-cake-powder" data-title="Neem Cake Powder" data-price="199" data-img="images/neem-cake-powder.webp" data-mrp="229" data-rating="4.7" data-reviews="291" data-label="Organic Fertilizers" data-desc="Neem Cake Powder: an organic soil booster from Greenden Garden. Feeds your plants naturally and improves soil health." data-specs="Type:Organic Fertilizers|Pack:1 kg pack|Brand:Greenden Garden">
+            <img src="images/neem-cake-powder.webp" alt="Neem Cake Powder" loading="lazy" class="h-14 w-14 cursor-pointer rounded-lg object-cover" />
+            <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">Neem Cake Powder</p><p class="text-xs text-gray-500">📦 1 Kg</p></div>
+            <p class="text-sm font-semibold">&#8377;199</p>
+            <button type="button" data-add class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-lg text-[#0f4d37] transition hover:bg-[#0f4d37] hover:text-white" aria-label="Add Neem Cake Powder to cart">+</button>
+          </div>
+          <div class="product flex items-center gap-3 py-3" data-id="coir-pith-coco-peat" data-title="Coir Pith Coco Peat" data-price="149" data-img="images/coir-pith-coco-peat.webp" data-mrp="189" data-rating="4.2" data-reviews="310" data-label="Organic Fertilizers" data-desc="Coir Pith Coco Peat: an organic soil booster from Greenden Garden. Feeds your plants naturally and improves soil health." data-specs="Type:Organic Fertilizers|Pack:1 kg pack|Brand:Greenden Garden">
+            <img src="images/coir-pith-coco-peat.webp" alt="Coir Pith Coco Peat" loading="lazy" class="h-14 w-14 cursor-pointer rounded-lg object-cover" />
+            <div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">Coir Pith Coco Peat</p><p class="text-xs text-gray-500">📦 1 Kg</p></div>
+            <p class="text-sm font-semibold">&#8377;149</p>
+            <button type="button" data-add class="grid h-8 w-8 place-items-center rounded-full bg-emerald-50 text-lg text-[#0f4d37] transition hover:bg-[#0f4d37] hover:text-white" aria-label="Add Coir Pith Coco Peat to cart">+</button>
+          </div>
+        </div>
+        <a href="products.html?g=fertilizers" class="mt-3 block rounded-lg border border-gray-300 py-2 text-center text-sm font-medium transition hover:bg-gray-50">Shop Care Kit &rarr;</a>
+      </div>
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-50 to-emerald-100 p-6 ring-1 ring-emerald-900/10 lg:col-span-3">
+        <div class="max-w-sm">
+          <p class="inline-flex items-center gap-2 rounded-full bg-emerald-200/70 px-3 py-1 text-xs font-semibold text-emerald-800">&#9679; Chat on WhatsApp &middot; Online Now</p>
+          <h3 class="mt-4 text-2xl font-bold text-[#0d3b2b]">Ask a Plant Expert</h3>
+          <p class="mt-2 text-sm text-gray-700">Got a sick plant or don't know what to buy? Get free expert advice in 5 mins.</p>
+          <a href="https://wa.me/?text=Hi%20Greenden%2C%20I%20need%20help%20with%20my%20plant" target="_blank" rel="noopener" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-green-700">&#128172; Connect with Expert</a>
+        </div>
+        <div class="pointer-events-none absolute -right-4 bottom-0 hidden gap-3 sm:flex">
+          <img src="images/boston-fern.webp" alt="" class="h-44 w-32 rotate-3 rounded-2xl object-cover shadow-lg" loading="lazy" />
+          <img src="images/peace-lily.webp" alt="" class="h-52 w-36 -rotate-2 rounded-2xl object-cover shadow-lg" loading="lazy" />
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto mt-6 grid max-w-6xl gap-4 rounded-2xl bg-white/80 p-5 text-sm shadow-sm ring-1 ring-emerald-900/10 md:grid-cols-3">
+      <div class="flex items-center gap-3"><span class="text-2xl">&#128737;</span><div><p class="font-semibold">30-Day Guarantee</p><p class="text-gray-500">30 day quality guarantee</p></div></div>
+      <div class="flex items-center gap-3"><span class="text-2xl">&#128666;</span><div><p class="font-semibold">Eco-friendly Transit</p><p class="text-gray-500">Safe, plastic-light packaging</p></div></div>
+      <div class="flex items-center gap-3"><span class="text-2xl">&#128260;</span><div><p class="font-semibold">Damage-free Replacement</p><p class="text-gray-500">Free replacement if damaged</p></div></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="bg-emerald-100/50 px-4 py-14">
+    <div class="mx-auto max-w-6xl text-center">
+      <h2 class="text-2xl font-bold text-[#0d3b2b] md:text-3xl">About Us</h2>
+      <p class="mt-1 text-sm text-gray-600">This site is for those who admire the beauty and harmony of nature</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"><div class="mb-3 text-4xl">&#128203;</div><h3 class="font-semibold">Large Assortment</h3><p class="mt-2 text-sm text-gray-600">202 products across plants, pots, tools and fertilizers.</p></div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"><div class="mb-3 text-4xl">&#128260;</div><h3 class="font-semibold">Free and Fast Shipping</h3><p class="mt-2 text-sm text-gray-600">Free shipping on orders of &#8377;999 or more.</p></div>
+        <div class="rounded-2xl border border-emerald-900/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"><div class="mb-3 text-4xl">&#128222;</div><h3 class="font-semibold">24/7 Support</h3><p class="mt-2 text-sm text-gray-600">Ask our plant experts anything, any time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-emerald-50 px-4 py-14">
+    <div class="mx-auto max-w-6xl">
+      <h2 class="mb-6 text-center text-2xl font-bold text-[#0d3b2b] md:text-3xl">Customer Reviews</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl bg-[#0d3b2b] p-5 text-sm text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl">
+          <p class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="mt-2 text-emerald-50/90">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam error quasi perferendis mollitia ducimus inventore deserunt reiciendis molestias fuga aperiam.</p>
+          <p class="mt-3 font-semibold text-yellow-400">Genny Mathew</p>
+        </div>
+        <div class="rounded-2xl bg-[#0d3b2b] p-5 text-sm text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl">
+          <p class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="mt-2 text-emerald-50/90">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam error quasi perferendis mollitia ducimus inventore deserunt reiciendis molestias fuga aperiam.</p>
+          <p class="mt-3 font-semibold text-yellow-400">Jon</p>
+        </div>
+        <div class="rounded-2xl bg-[#0d3b2b] p-5 text-sm text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl">
+          <p class="text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p class="mt-2 text-emerald-50/90">Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam error quasi perferendis mollitia ducimus inventore deserunt reiciendis molestias fuga aperiam.</p>
+          <p class="mt-3 font-semibold text-yellow-400">Amir</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="px-4 py-12">
+    <div class="mx-auto grid max-w-6xl gap-6 rounded-3xl bg-[#0d3b2b] p-6 text-white shadow-xl md:grid-cols-3 md:p-8">
+      <div>
+        <h2 class="text-xl font-semibold">Ask your Query</h2>
+        <p class="mt-1 text-sm text-emerald-100/80">We are happy to get in touch with you</p>
+      </div>
+      <form id="contactForm" class="grid gap-3 md:col-span-2 md:grid-cols-6" novalidate>
+          <div class="md:col-span-6"><label for="cfFullName" class="text-sm font-medium">Full Name</label><input id="cfFullName" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-6"><label for="cfEmailAddress" class="text-sm font-medium">Email Address</label><input id="cfEmailAddress" type="email" placeholder="email@domain.com" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-4"><label for="cfAddressStreet" class="text-sm font-medium">Address / Street</label><input id="cfAddressStreet" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-2"><label for="cfCity" class="text-sm font-medium">City</label><input id="cfCity" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-2"><label for="cfCountryRegion" class="text-sm font-medium">Country / region</label><input id="cfCountryRegion" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-2"><label for="cfStateProvince" class="text-sm font-medium">State / province</label><input id="cfStateProvince" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+          <div class="md:col-span-2"><label for="cfZipcode" class="text-sm font-medium">Zipcode</label><input id="cfZipcode" type="text" placeholder="" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300" /></div>
+        <div class="md:col-span-6"><label for="cfMessage" class="text-sm font-medium">Message</label><textarea id="cfMessage" rows="3" class="mt-1 w-full rounded-lg bg-white/90 px-3 py-2 text-black outline-none focus:ring-2 focus:ring-emerald-300"></textarea></div>
+        <div class="md:col-span-6"><button type="submit" class="rounded-lg bg-white px-5 py-2 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-100">Submit</button><p id="cfMsg" class="mt-3 hidden rounded-lg bg-white/90 px-3 py-2 text-sm"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="mt-16 bg-[#0d3b2b] text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div class="lg:col-span-1">
+          <a href="index.html" aria-label="Greenden Garden home" class="inline-block"><img src="images/logo.png" alt="Greenden Garden" class="h-14 w-auto" /></a>
+          <p class="mt-3 text-sm text-emerald-100/80">Transform your living spaces with healthy, nursery-fresh plants.</p>
+          <div class="mt-5 flex gap-4 text-xs text-emerald-100/80"><span>&#127807; 100% Eco Friendly</span><span>&#128274; Safe Delivery Guarantee</span></div>
+        </div>
+        <div><h4 class="font-semibold">Shop</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="products.html?cat=indoor" class="transition hover:text-white">Indoor Plants</a></li><li><a href="products.html?g=pots" class="transition hover:text-white">Pots &amp; Planters</a></li><li><a href="products.html?g=tools" class="transition hover:text-white">Garden Tools</a></li><li><a href="products.html?g=fertilizers" class="transition hover:text-white">Soil &amp; Fertilizers</a></li></ul></div>
+        <div><h4 class="font-semibold">Resources</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="plant-care.html" class="transition hover:text-white">Plant Care Guide</a></li><li><a href="index.html#expert" class="transition hover:text-white">Plant Doctor</a></li><li><a href="help.html#faqs" class="transition hover:text-white">FAQs</a></li><li><a href="help.html#shipping" class="transition hover:text-white">Shipping &amp; Returns</a></li></ul></div>
+        <div><h4 class="font-semibold">Company</h4><ul class="mt-4 space-y-2 text-sm text-emerald-100/80"><li><a href="index.html#about" class="transition hover:text-white">About Us</a></li><li><a href="index.html#contact" class="transition hover:text-white">Contact Us</a></li><li><a href="help.html#privacy" class="transition hover:text-white">Privacy Policy</a></li><li><a href="help.html#terms" class="transition hover:text-white">Terms of Service</a></li></ul></div>
+        <div class="lg:col-span-1">
+          <h4 class="font-semibold">Subscribe to Plant Club</h4>
+          <p class="mt-4 text-sm text-emerald-100/80">Sign up to our newsletter for updates and indoor offers.</p>
+          <div class="mt-3"><form class="join-form flex gap-2" novalidate><input type="email" placeholder="Enter your email" aria-label="Email" class="w-full min-w-0 rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white placeholder-emerald-100/50 outline-none focus:ring-2 focus:ring-emerald-400" /><button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold transition hover:bg-emerald-500">Join</button></form><p class="join-msg mt-2 hidden text-xs"></p></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-emerald-100/70 sm:flex-row">
+        <p>&copy; 2026 GREENDEN. All rights reserved.</p>
+        <p><a href="help.html#privacy" class="hover:text-white">Privacy Policy</a> &middot; <a href="help.html#terms" class="hover:text-white">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Planting video popup -->
+  <div id="videoModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4">
+    <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl">
+      <button id="videoClose" type="button" aria-label="Close video" class="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-xl shadow hover:bg-white">&times;</button>
+      <video id="gdVideo" class="aspect-video w-full" controls playsinline preload="none" poster="images/video-poster.jpg"><source src="video/greenden-planting.mp4" type="video/mp4" />Your browser does not support the video tag.</video>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
